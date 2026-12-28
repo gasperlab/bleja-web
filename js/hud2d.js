@@ -1,13 +1,13 @@
 // 2D interfejs: Unreal HUD pozivi na canvas-u
-import{W}from'./ue.js';
+import{W}from'./ue.js';import{telefon}from'./telefon.js';
 const SL='Roboto,"Segoe UI",Arial,sans-serif',kes=new Map(),mer=new Map(),L=x=>{x=x<0?0:x>1?1:x;return Math.round((x<=.0031308?x*12.92:1.055*x**(1/2.4)-.055)*255)};
 const B=(c,a=1)=>{const k=(c.r*255|0)*16777216+(c.g*255|0)*65536+(c.b*255|0)*256+Math.max(0,Math.min(255,c.a*a*255|0));let s=kes.get(k);if(!s){if(kes.size>6000)kes.clear();kes.set(k,s=`rgba(${L(c.r)},${L(c.g)},${L(c.b)},${Math.max(0,Math.min(1,c.a*a)).toFixed(3)})`)}return s};
 export const slike={};
 // natpisi za telefon
-const DM={'SPACE':'SKOK','SHIFT':'TRČI','C':'ČUČNI','TAB':'TEL','ESC':'II','Hodaj i gledaj mišem':'Levi palac: hodaj. Desni palac: gledaj','Čučni (ponovo C: ustani)':'Čučni (još jednom: ustani)','Kad slovo dođe na BELU LINIJU, pritisni ga na tastaturi.':'Kad slovo dođe na BELU LINIJU, pritisni isto dugme dole.','Mišem nanišani, W i S za bliže i dalje.':'Desnim palcem nanišani, levim bliže i dalje.','Kad okvir POZELENI, klikni levim tasterom.':'Kad okvir POZELENI, pritisni KLIK.','Mišem drži u okviru onoga KO PRIČA.':'Desnim palcem drži u okviru onoga KO PRIČA.','Niska prepreka: PRESKOČI (SPACE).':'Niska prepreka: PRESKOČI (SKOK).','Visoka prepreka: SAGNI SE (C). Okolo se ne može!':'Visoka prepreka: SAGNI SE (ČUČNI). Okolo se ne može!','OSETLJIVOST MIŠA':'OSETLJIVOST POGLEDA','W A S D':'levi palac','MIŠ':'desni palac','Ostani u čučnju do kraja! Ponovo C: ustaješ.':'Ostani u čučnju do kraja!'};
-const dt=t=>W.ulaz?.dodir&&DM[t]||t;
+const DM={'1 Poruke  2 Mapa  3 Feed  4 Baterija':'Dodirni levo ili desno: druga strana','čučni, pa opet C da ustaneš':'čučni, pa opet da ustaneš','SPACE':'SKOK','SHIFT':'TRČI','C':'ČUČNI','TAB':'TEL','ESC':'II','Hodaj i gledaj mišem':'Levi palac: hodaj. Desni palac: gledaj','Čučni (ponovo C: ustani)':'Čučni (još jednom: ustani)','Kad slovo dođe na BELU LINIJU, pritisni ga na tastaturi.':'Kad slovo dođe na BELU LINIJU, pritisni isto dugme dole.','Mišem nanišani, W i S za bliže i dalje.':'Desnim palcem nanišani, levim bliže i dalje.','Kad okvir POZELENI, klikni levim tasterom.':'Kad okvir POZELENI, pritisni KLIK.','Mišem drži u okviru onoga KO PRIČA.':'Desnim palcem drži u okviru onoga KO PRIČA.','Niska prepreka: PRESKOČI (SPACE).':'Niska prepreka: PRESKOČI (SKOK).','Visoka prepreka: SAGNI SE (C). Okolo se ne može!':'Visoka prepreka: SAGNI SE (ČUČNI). Okolo se ne može!','OSETLJIVOST MIŠA':'OSETLJIVOST POGLEDA','W A S D':'levi palac','MIŠ':'desni palac','Ostani u čučnju do kraja! Ponovo C: ustaješ.':'Ostani u čučnju do kraja!'};
+const dt=t=>W.ulaz?.dodir&&DM[t]||(t.startsWith('Levi klik: ')?'KLIK'+t.slice(9):t);
 export class HudB{constructor(cv){this.cv=cv;this.x=cv.getContext('2d')}
- velicina(){const c=this.cv,d=Math.min(devicePixelRatio||1,1.5),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);if(c.width!=w||c.height!=h){c.width=w;c.height=h}}
+ velicina(){const c=this.cv,d=Math.min(devicePixelRatio||1,W.ulaz?.dodir?2:1.5),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);if(c.width!=w||c.height!=h){c.width=w;c.height=h}}
  posle(){const x=this.x,T=this,rr=(a,b,w,h,r,c)=>{x.fillStyle=B(c);x.beginPath();x.roundRect(a,b,w,h,r);x.fill()};
   this.Kutija=(a,b,w,h,r,c)=>{const U=T.U_;if(w<=0||h<=0||c.a<=.004)return;rr(a*U,b*U,w*U,h*U,Math.min(r,w/2,h/2)*U,c)};
   this.Krug=(a,b,r,c)=>{const U=T.U_;x.fillStyle=B(c);x.beginPath();x.arc(a*U,b*U,Math.max(0,r*U*.97),0,7);x.fill()};
@@ -25,4 +25,4 @@ export class HudB{constructor(cv){this.cv=cv;this.x=cv.getContext('2d')}
  DrawTexture(n,x,y,w,h,u,v,uw,vh,c,bl){const i=slike[n.split('.').pop()];if(!i||w<1)return;const g=this.x;g.globalAlpha=Math.max(0,Math.min(1,bl=='BLEND_Additive'?c.r:c.a));if(bl=='BLEND_Additive')g.globalCompositeOperation='lighter';else if(c.r<.99)g.filter=`brightness(${Math.sqrt(Math.max(0,c.r)).toFixed(2)})`;g.drawImage(i,u*i.width,v*i.height,uw*i.width,vh*i.height,x,y,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none'}
  Project(p){const m=W.crt.VP,x=p.x/100,y=p.z/100,z=p.y/100,w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<=.05)return{x:-9999,y:-9999,z:-1};return{x:((m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5+.5)*this.cv.width,y:(.5-(m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5)*this.cv.height,z:w}}
  GetOwningPawn(){return W.P}
- crtaj(){this.velicina();const x=this.x;x.clearRect(0,0,this.cv.width,this.cv.height);this.ReceiveDrawHUD(this.cv.width,this.cv.height)}}
+ crtaj(){if(!this.tel&&W.ulaz?.dodir&&W.pc){this.tel=1;telefon(this)}this.velicina();const x=this.x;x.clearRect(0,0,this.cv.width,this.cv.height);this.ReceiveDrawHUD(this.cv.width,this.cv.height)}}

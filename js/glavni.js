@@ -69,6 +69,6 @@ function snopovi(){const H=h=>[1,3,5].map(i=>(parseInt(h.substr(i,2),16)/255)**2
 let pr=0,uk=0,br=0;function petlja(t){requestAnimationFrame(petlja);const dt=Math.min((t-pr)/1000,.05);pr=t;if(dt<=0||W.stoj)return;try{if(korak(dt))crtaj()}catch(e){greska(e);return}
  uk+=dt;if(++br==45){const ms=uk/45*1000,c=W.crt;W.fps=1000/ms;if(!q.has('kv')){if(ms>21&&c.sk>.6)c.sk=Math.max(.6,c.sk*.88);else if(ms<14&&c.sk<1)c.sk=Math.min(1,c.sk*1.06)}uk=br=0}}
 let gr=0;function greska(e){if(gr++<5)console.error(e);W.gr=e}
-W.izlaz=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else W.ulaz.ceo()};
+W.izlaz=()=>{const d=document;if(!d.documentElement.requestFullscreen){if(!navigator.standalone)alert('iPhone, ceo ekran: otvori u Safariju, dodirni Podeli, pa „Dodaj na početni ekran“.');return}if(d.fullscreenElement)d.exitFullscreen();else W.ulaz.ceo()};
 W.ulaz=new Ulaz($('sve'),$('h'));Object.assign(window,{W,F,UE,korak,crtaj});
 ucitaj().then(()=>{svet();$('tr').parentNode.hidden=true;$('st').hidden=true;const b=$('ig');b.hidden=false;const kreni=()=>{if(W.ulaz.igra)return;W.zvuk.pokreni();if(!W.test)W.ulaz.ceo();W.ulaz.igra=true;W.ulaz.pret=performance.now();$('uc').classList.add('nema');setTimeout(()=>$('uc').remove(),700);pr=performance.now();if(!q.has('stoj'))requestAnimationFrame(petlja)};b.onclick=kreni;W.spremno=true;if(W.test)kreni()}).catch(e=>{console.error(e);$('st').textContent=/WEBGL2/.test(e.message)?'Ovaj pregledač ne podržava igru. Probaj Chrome, Edge ili Firefox.':'Nešto nije učitano. Osveži stranicu.';W.gr=e});
