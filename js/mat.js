@@ -1,5 +1,5 @@
 // matrice 4x4 (kolone), metri, osa Y gore; Unreal (x,y,z) cm -> (x,z,y)/100
-import{ose}from'./ue.js';
+import{ose}from'./ue.js?v=my7htpqp';
 export const jed=()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
 export function mul(a,b,o=new Float32Array(16)){for(let c=0;c<4;c++){const x=b[c*4],y=b[c*4+1],z=b[c*4+2],w=b[c*4+3];for(let r=0;r<4;r++)o[c*4+r]=a[r]*x+a[r+4]*y+a[r+8]*z+a[r+12]*w}return o}
 export function izUE(l,r,s,o=new Float32Array(16)){const[X,Y,Z]=ose(r),a=s?s.x:1,b=s?s.z:1,c=s?s.y:1;o[0]=X[0]*a;o[1]=X[2]*a;o[2]=X[1]*a;o[3]=0;o[4]=Z[0]*b;o[5]=Z[2]*b;o[6]=Z[1]*b;o[7]=0;o[8]=Y[0]*c;o[9]=Y[2]*c;o[10]=Y[1]*c;o[11]=0;o[12]=l.x/100;o[13]=l.z/100;o[14]=l.y/100;o[15]=1;return o}

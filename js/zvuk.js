@@ -1,4 +1,4 @@
-import{W,F}from'./ue.js';
+import{W,F}from'./ue.js?v=my7htpqp';
 const PET=/^(z\d|krij|potera|meni|kasno|amb_|s_kisa|S_Runner|vat_muzika|trubaci$)/;
 export class Zvuk{constructor(traj){this.tr=traj;this.b=new Map();this.c=null;this.akt=new Set();this.gl=1;let v=.5;try{v=+(localStorage.getItem('bleja_zvukovi')??.5)}catch{}this.vs=v}
  jacinaS(v){this.vs=v;try{localStorage.setItem('bleja_zvukovi',v)}catch{}if(this.gs)this.gs.gain.setTargetAtTime(v,this.c.currentTime,.03)}

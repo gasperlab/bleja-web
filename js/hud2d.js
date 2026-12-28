@@ -1,5 +1,5 @@
 // 2D interfejs: Unreal HUD pozivi na canvas-u
-import{W}from'./ue.js';import{telefon}from'./telefon.js';
+import{W}from'./ue.js?v=my7htpqp';import{telefon}from'./telefon.js?v=my7htpqp';
 const SL='Roboto,"Segoe UI",Arial,sans-serif',kes=new Map(),mer=new Map(),L=x=>{x=x<0?0:x>1?1:x;return Math.round((x<=.0031308?x*12.92:1.055*x**(1/2.4)-.055)*255)};
 const B=(c,a=1)=>{const k=(c.r*255|0)*16777216+(c.g*255|0)*65536+(c.b*255|0)*256+Math.max(0,Math.min(255,c.a*a*255|0));let s=kes.get(k);if(!s){if(kes.size>6000)kes.clear();kes.set(k,s=`rgba(${L(c.r)},${L(c.g)},${L(c.b)},${Math.max(0,Math.min(1,c.a*a)).toFixed(3)})`)}return s};
 export const slike={};

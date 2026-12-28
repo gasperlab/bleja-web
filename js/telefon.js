@@ -1,5 +1,5 @@
 // raspored interfejsa za telefon: isti HUD, samo krupnije i sa razmakom od izreza
-import{W,F}from'./ue.js';
+import{W,F}from'./ue.js?v=my7htpqp';
 export function telefon(T){const x=T.x,P=Object.getPrototypeOf(T),p0=T.Project.bind(T),dr0=T.DrawRect.bind(T),pr0=T.Prelaz,bx0=T.Bx.bind(T);
  let bok=false,svet=false,z=1,ox=0,oy=0,sl=0,sr=0,cw=1,ch=1,Z=1,U=1,bg=false,vel='';const m=(n,...a)=>P[n].apply(T,a),D=()=>T.W;
  const sig=document.createElement('div');sig.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)';document.body.append(sig);const rub=+new URLSearchParams(location.search).get('rub')||0;

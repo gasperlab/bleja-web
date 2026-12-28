@@ -1,5 +1,5 @@
 // WebGL2 crtač
-import{W,F}from'./ue.js';import{mul,jed,trs,persp,pogled,izUE}from'./mat.js';import{S,VZ,FZ,POST}from'./senke.js';
+import{W,F}from'./ue.js?v=my7htpqp';import{mul,jed,trs,persp,pogled,izUE}from'./mat.js?v=my7htpqp';import{S,VZ,FZ,POST}from'./senke.js?v=my7htpqp';
 const TI={i8:5120,u8:5121,i16:5122,u16:5123,u32:5125},I=jed(),MAG=[.0232,.0116,.1119,.00115**2];
 const KLIP=[[0,'Sit_Talk'],[414,'Sit_Drink'],[990,'Sit_Phone'],[1140,'Sit_Laugh'],[1554,'Stand_Talk'],[1950,'Stand_Phone'],[2100,'Lean_Rail'],[2280,'Walk'],[2312,'Waiter'],[2344,'Dance_A'],[2795,'Dance_B'],[3246,'Cheer'],[3534,'Scooter']];
 const CM=['M_Hood','M_Cap','F_Long','F_Bun'];

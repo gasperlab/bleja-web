@@ -1,5 +1,5 @@
 // glumci i komponente (zamena za Unreal klase); logika je u logika.js
-import{W,F,V0,R0,ose}from'./ue.js';import{izUE,mul}from'./mat.js';import{HudB}from'./hud2d.js';export{HudB};
+import{W,F,V0,R0,ose}from'./ue.js?v=my7htpqp';import{izUE,mul}from'./mat.js?v=my7htpqp';import{HudB}from'./hud2d.js?v=my7htpqp';export{HudB};
 const J=Object.freeze({x:1,y:1,z:1});
 class Komp{constructor(o,par,l=V0,r=R0,s=J){this.o=o;this.par=par;this.l=l;this.r=r;this.s=s;this.vis=true;this.en=true;this.wr=null;this.wl=null;this.sock=null;this.cpd=new Float32Array(26);this.p={}}
  K2_SetRelativeLocation(l){this.l=l;this.wl=null}K2_SetRelativeRotation(r){this.r=r;this.wr=null}K2_SetRelativeLocationAndRotation(l,r){this.l=l;this.r=r;this.wl=this.wr=null}

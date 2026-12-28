@@ -1,5 +1,5 @@
 // skeletna animacija
-import{W,F}from'./ue.js';import{mul,qmul,qv,qosa,qod}from'./mat.js';
+import{W,F}from'./ue.js?v=my7htpqp';import{mul,qmul,qv,qosa,qod}from'./mat.js?v=my7htpqp';
 export class Kosti{constructor(p){this.p=p;this.J={};for(const n in p.h.junaci){const j=p.h.junaci[n],N=j.kosti.length,o={N,ime:j.kosti,par:j.par,t0:j.t0.flat(),ibm:Float32Array.from(j.ibm.flat()),an:{},i:Object.fromEntries(j.kosti.map((k,i)=>[k,i]))};for(const a in j.an){const d=j.an[a];o.an[a]={T:d.T,n:d.n,q:p.kol(d.q),h:p.flo(d.h)}}this.J[n]=o}}
  jun(m){return this.J[m]||this.J.Hero_A}
  uzorak(J,a,t,p,Q,H,w){const A=J.an[a]||J.an.Idle,N=J.N;let x=p?((t%A.T)+A.T)%A.T:Math.min(t,A.T-1e-3);x=x/A.T*(A.n-1);const i=Math.min(x|0,A.n-2),f=x-i,o=i*N*4,e=o+N*4,q=A.q;

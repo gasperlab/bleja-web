@@ -1,5 +1,5 @@
 // tastatura, miš, dodir, džojstik; zaštita od slučajnog zatvaranja
-import{W,F,R0}from'./ue.js';
+import{W,F,R0}from'./ue.js?v=my7htpqp';
 const K={Space:'SpaceBar',Enter:'Enter',NumpadEnter:'Enter',Escape:'Escape',Tab:'Tab',ShiftLeft:'LeftShift',ShiftRight:'RightShift',ControlLeft:'LeftControl',ControlRight:'LeftControl',ArrowUp:'Up',ArrowDown:'Down',ArrowLeft:'Left',ArrowRight:'Right',Digit1:'One',Digit2:'Two',Digit3:'Three',Digit4:'Four',Numpad1:'One',Numpad2:'Two',Numpad3:'Three',Numpad4:'Four'};
 const G={0:'Gamepad_FaceButton_Bottom',1:'Gamepad_FaceButton_Right',3:'Gamepad_FaceButton_Top',4:'Gamepad_LeftShoulder',7:'Gamepad_RightTrigger',8:'Gamepad_Special_Left',9:'Gamepad_Special_Right',10:'Gamepad_LeftThumbstick',12:'Gamepad_DPad_Up',13:'Gamepad_DPad_Down',14:'Gamepad_DPad_Left',15:'Gamepad_DPad_Right'};
 export class Kontroler{constructor(){this.rot={...R0};this.bezH=this.bezP=false;this.dole=new Set();this.novo=new Set();this.sad=new Set();this.mx=this.my=-1;this.cilj=null;this.bShowMouseCursor=true}

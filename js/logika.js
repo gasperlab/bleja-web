@@ -1,5 +1,5 @@
 // napravljeno iz .bl skripti, ne menjati ručno (alat/prevod.js)
-import*as B from'./osnove.js';import{F,UE,V0,R0,C0}from'./ue.js';
+import*as B from'./osnove.js?v=my7htpqp';import{F,UE,V0,R0,C0}from'./ue.js?v=my7htpqp';
 export class Igrac extends B.IgracB{constructor(...a){super(...a);this.G=null;this.Locked=false;this.NoLook=false;this.PhoneUp=false;this.Tray=false;this.FallT=0;this.FallR=0;this.Stiff=0;this.Sens=1.0;this.Duck=false;this.DuckA=0.0;this.SlowT=0.0;this.Bezi=false;this.Run=false;this.Zum=0.0;this.Sedi=false;this.DuckK=false;this.CeoLik=false;this.DuckH=false;this.DuckOn=false;this.DuckP=false;this.posle&&this.posle()}
 UpdateMove(p_DT){let l_dk_=false,l_v=0;let [b_pc,b_ok]=UE.cast("PC",this.GetController());if(!b_ok){return;}
 l_dk_=((b_pc.IsInputKeyDown("LeftControl")||b_pc.IsInputKeyDown("C"))||b_pc.IsInputKeyDown("Gamepad_FaceButton_Right"));if(this.DuckH){this.DuckOn=false;this.DuckK=l_dk_;}else {if(F.valid(this.G)){if((this.G.Mode===1)){if((l_dk_&&!this.DuckP)){this.DuckOn=!this.DuckOn;}

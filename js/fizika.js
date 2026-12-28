@@ -1,4 +1,4 @@
-import{W,F}from'./ue.js';
+import{W,F}from'./ue.js?v=my7htpqp';
 export class Fizika{constructor(M){this.P=M.path;this.g=M.grid;this.bu={};this.ob=M.obst.map(([s,d,r])=>{const p=this.at(s,d);return{x:p.x,y:p.y,r:r*100,s}});for(const o of this.ob){const k=Math.floor(o.s/10);(this.bu[k]??=[]).push(o)}this.st=[]}
  at(s,d){const P=this.P,x=Math.min(Math.max((s+14)/4,0),P.length-1.001),i=x|0,t=x-i,a=P[i],b=P[i+1],h=a[2]+(b[2]-a[2])*t,q=s-(x*4-14);return{x:(a[0]+(b[0]-a[0])*t+Math.cos(h)*d+Math.sin(h)*q)*100,y:(a[1]+(b[1]-a[1])*t+Math.sin(h)*d-Math.cos(h)*q)*100,z:0,h,a:a[3]+(b[3]-a[3])*t,b:a[4]+(b[4]-a[4])*t}}
  // najbliže mesto na putu -> s,d
